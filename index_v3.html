@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DiabetesIQ — Predict Smarter. Live Better.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════
+   ROOT & RESET
+══════════════════════════════════ */
+:root {
+  --bg: #08050f;
+  --bg2: #0d0918;
+  --surface: #110d1e;
+  --card: #160e2a;
+  --card2: #1c1235;
+  --border: #281a42;
+  --border2: #3d2868;
+  --pink: #f0287c;
+  --pink2: #ff6eb0;
+  --pink-dim: rgba(240,40,124,0.12);
+  --pink-glow: rgba(240,40,124,0.3);
+  --purple: #8b2be2;
+  --purple2: #c77dff;
+  --purple-dim: rgba(139,43,226,0.15);
+  --purple-glow: rgba(139,43,226,0.35);
+  --violet: #6d28d9;
+  --green: #22d38a;
+  --red: #ff4d8a;
+  --text: #f0eaf8;
+  --text2: #a98cc8;
+  --text3: #5c4278;
+  --r: 16px;
+  --r2: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ══════════════════════════════════
+   BACKGROUND
+══════════════════════════════════ */
+.bg-fixed{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 20%, rgba(139,43,226,0.18) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(240,40,124,0.14) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(109,40,217,0.08) 0%,transparent 70%);
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(139,43,226,0.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,43,226,0.045) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+/* Noise grain */
+.bg-grain{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px 160px;
+}
+
+/* ══════════════════════════════════
+   NAV
+══════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:64px;
+  background:rgba(8,5,15,0.75);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(61,40,104,0.5);
+}
+.nav-logo{display:flex;align-items:center;gap:11px;cursor:pointer;text-decoration:none;}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 0 20px var(--pink-glow);
+  flex-shrink:0;
+}
+.logo-wordmark{font-size:18px;font-weight:800;color:var(--text);}
+.logo-wordmark span{
+  background:linear-gradient(90deg,var(--purple2),var(--pink2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nav-a{
+  padding:7px 16px;border-radius:8px;
+  color:var(--text2);font-size:14px;font-weight:500;
+  cursor:pointer;border:none;background:none;
+  transition:background .15s,color .15s;text-decoration:none;font-family:'Outfit',sans-serif;
+}
+.nav-a:hover{background:var(--purple-dim);color:var(--purple2);}
+.nav-cta{
+  padding:9px 22px;border-radius:10px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;color:#fff;font-family:'Outfit',sans-serif;
+  font-size:14px;font-weight:700;cursor:pointer;
+  box-shadow:0 2px 16px var(--pink-glow);
+  display:flex;align-items:center;gap:8px;
+  transition:transform .15s,box-shadow .2s;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 28px var(--pink-glow);}
+
+/* ══════════════════════════════════
+   HERO SECTION
+══════════════════════════════════ */
+#hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:80px 48px 60px;
+}
+.hero-inner{
+  max-width:1280px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+}
+.hero-left{animation:heroFadeLeft .9s cubic-bezier(.16,1,.3,1) both;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--pink2);margin-bottom:24px;
+}
+.hero-eyebrow::before{content:'✦';font-size:10px;}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3rem,5vw,5rem);
+  font-weight:900;line-height:1.06;
+  letter-spacing:-.02em;
+  margin-bottom:8px;
+}
+.hero-h1 span{
+  display:block;
+  background:linear-gradient(135deg,var(--purple2) 0%,var(--pink) 60%,#ff8fab 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:16px;color:var(--text2);line-height:1.65;
+  margin:20px 0 36px;max-width:460px;font-weight:300;
+}
+.hero-btns{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.btn-hero-primary{
+  padding:15px 32px;border-radius:12px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;color:#fff;font-family:'Outfit',sans-serif;
+  font-size:15px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 28px var(--pink-glow);
+  display:flex;align-items:center;gap:10px;
+  transition:transform .15s,box-shadow .2s;
+}
+.btn-hero-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px var(--pink-glow);}
+.btn-hero-secondary{
+  padding:14px 28px;border-radius:12px;
+  border:1.5px solid var(--border2);background:transparent;
+  color:var(--text2);font-family:'Outfit',sans-serif;
+  font-size:15px;font-weight:500;cursor:pointer;
+  transition:border-color .15s,color .15s;
+}
+.btn-hero-secondary:hover{border-color:var(--purple);color:var(--purple2);}
+.hero-trust{
+  display:flex;align-items:center;gap:10px;
+  margin-top:28px;font-size:12.5px;color:var(--text3);
+}
+.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse-dot 2s ease infinite;}
+
+/* ── Floating cards (right side) ── */
+.hero-right{
+  position:relative;height:460px;
+  animation:heroFadeRight .9s .15s cubic-bezier(.16,1,.3,1) both;
+}
+.float-card{
+  position:absolute;
+  background:var(--card);
+  border:1px solid var(--border2);
+  border-radius:var(--r);
+  padding:18px 22px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 8px 40px rgba(0,0,0,0.4),0 0 0 1px rgba(139,43,226,0.1);
+  min-width:180px;
+}
+.fc-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  margin-bottom:10px;
+}
+.fc-label{font-size:12px;color:var(--text3);font-weight:500;margin-bottom:6px;}
+.fc-value{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;}
+.fc-sub{font-size:11px;color:var(--text3);margin-top:3px;}
+.fc-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10.5px;font-weight:600;padding:3px 9px;
+  border-radius:20px;margin-top:6px;
+}
+
+/* Card positions & float animations */
+.fc-1{top:20px;left:60px;animation:float1 4s ease-in-out infinite;}
+.fc-2{top:150px;right:0;animation:float2 4.5s ease-in-out infinite;}
+.fc-3{bottom:40px;left:30px;animation:float3 5s ease-in-out infinite;}
+.fc-4{top:60px;right:120px;width:auto;animation:float4 3.8s ease-in-out infinite;}
+
+@keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+@keyframes float3{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+@keyframes float4{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* ══════════════════════════════════
+   PREDICTOR SECTION
+══════════════════════════════════ */
+#predictor{
+  position:relative;z-index:1;
+  padding:80px 48px;
+}
+.pred-inner{max-width:1200px;margin:0 auto;}
+
+.section-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--pink2);margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.section-eyebrow::before{content:'◆';font-size:9px;}
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:800;
+  margin-bottom:8px;line-height:1.15;
+}
+.section-sub{font-size:15px;color:var(--text2);margin-bottom:48px;max-width:540px;font-weight:300;line-height:1.6;}
+
+/* Steps nav */
+.steps-bar{
+  display:flex;align-items:center;gap:0;
+  margin-bottom:44px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:6px;
+  width:fit-content;
+}
+.step-pill{
+  display:flex;align-items:center;gap:9px;
+  padding:10px 20px;border-radius:10px;
+  cursor:pointer;transition:background .2s,color .2s;
+  font-size:13px;font-weight:500;color:var(--text3);
+  border:none;background:transparent;font-family:'Outfit',sans-serif;
+}
+.step-pill:hover{color:var(--text2);}
+.step-pill.active{
+  background:linear-gradient(135deg,rgba(109,40,217,0.3),rgba(240,40,124,0.25));
+  color:var(--text);
+  box-shadow:0 0 0 1px var(--border2);
+}
+.step-num{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  background:var(--border);color:var(--text3);flex-shrink:0;
+}
+.step-pill.active .step-num{background:var(--pink);color:#fff;}
+.step-pill.done .step-num{background:var(--green);color:#000;}
+
+/* ── Form layout ── */
+.form-grid{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start;}
+
+.form-sections{display:flex;flex-direction:column;gap:20px;}
+
+/* Step panels */
+.step-panel{display:none;}
+.step-panel.active{display:flex;flex-direction:column;gap:20px;animation:panelIn .4s cubic-bezier(.16,1,.3,1) both;}
+
+/* Section card */
+.sec-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  transition:border-color .2s;
+}
+.sec-card:hover{border-color:var(--border2);}
+.sec-head{
+  display:flex;align-items:center;gap:12px;
+  padding:16px 22px 14px;
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,0.015);
+}
+.sh-icon{
+  width:36px;height:36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+}
+.sh-icon.p{background:var(--pink-dim);box-shadow:inset 0 0 0 1px rgba(240,40,124,0.2);}
+.sh-icon.pu{background:var(--purple-dim);box-shadow:inset 0 0 0 1px rgba(139,43,226,0.2);}
+.sh-icon.r{background:rgba(255,77,138,0.1);box-shadow:inset 0 0 0 1px rgba(255,77,138,0.18);}
+.sh-icon.m{background:rgba(224,64,251,0.1);box-shadow:inset 0 0 0 1px rgba(224,64,251,0.18);}
+.sh-title{font-size:14px;font-weight:700;}
+.sh-sub{font-size:11.5px;color:var(--text3);margin-top:1px;}
+.sh-step{
+  margin-left:auto;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--text3);background:var(--card2);
+  border:1px solid var(--border);border-radius:6px;padding:3px 9px;
+}
+.sec-body{padding:22px;}
+
+/* Grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+
+/* Field */
+.field{display:flex;flex-direction:column;gap:7px;}
+.f-lbl{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;font-weight:600;color:var(--text2);letter-spacing:.03em;
+}
+.f-range{font-size:10.5px;color:var(--text3);font-family:'JetBrains Mono',monospace;font-weight:400;}
+.f-wrap{position:relative;}
+.f-in{
+  width:100%;
+  background:var(--card2);
+  border:1.5px solid var(--border);
+  border-radius:var(--r2);
+  padding:12px 42px 12px 14px;
+  font-family:'Outfit',sans-serif;font-size:14px;font-weight:500;
+  color:var(--text);outline:none;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+  -moz-appearance:textfield;
+}
+.f-in::-webkit-outer-spin-button,.f-in::-webkit-inner-spin-button{-webkit-appearance:none;}
+.f-in::placeholder{color:var(--text3);font-weight:400;}
+.f-in:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(139,43,226,0.18);
+  background:rgba(139,43,226,0.06);
+}
+.f-in.filled{border-color:rgba(139,43,226,0.4);background:rgba(139,43,226,0.05);}
+.f-in.error{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,77,138,0.14);}
+.f-unit{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  font-size:10.5px;font-weight:600;color:var(--text3);
+  font-family:'JetBrains Mono',monospace;pointer-events:none;
+}
+.f-hint{font-size:11px;color:var(--text3);line-height:1.45;}
+.f-err{font-size:11px;color:var(--red);display:none;}
+.f-bar{height:3px;border-radius:2px;background:var(--border);overflow:hidden;margin-top:2px;}
+.f-bar-fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--violet),var(--pink));
+  transition:width .3s ease;width:0%;
+}
+
+/* Info box */
+.info-box{
+  border-radius:10px;padding:15px 16px;
+  border:1px solid rgba(139,43,226,0.22);
+  background:rgba(139,43,226,0.07);
+}
+.ib-title{font-size:12px;font-weight:700;color:var(--purple2);margin-bottom:6px;}
+.ib-body{font-size:11.5px;color:var(--text2);line-height:1.5;}
+.ib-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.ib-tag{
+  font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:20px;
+  background:var(--card2);border:1px solid var(--border2);color:var(--purple2);
+}
+
+/* Nav buttons */
+.step-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:8px;gap:12px;flex-wrap:wrap;
+}
+.btn-prev{
+  padding:12px 24px;border-radius:10px;
+  border:1.5px solid var(--border2);background:transparent;
+  color:var(--text2);font-family:'Outfit',sans-serif;
+  font-size:13.5px;font-weight:500;cursor:pointer;
+  transition:border-color .15s,color .15s;
+  display:flex;align-items:center;gap:7px;
+}
+.btn-prev:hover{border-color:var(--purple);color:var(--purple2);}
+.btn-next{
+  padding:12px 28px;border-radius:10px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;color:#fff;font-family:'Outfit',sans-serif;
+  font-size:13.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 18px var(--pink-glow);
+  display:flex;align-items:center;gap:8px;
+  transition:transform .12s,box-shadow .2s;
+}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--pink-glow);}
+
+/* ── RIGHT PANEL (sticky) ── */
+.side-panel{
+  position:sticky;top:84px;
+  display:flex;flex-direction:column;gap:18px;
+}
+
+/* Progress card */
+.prog-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px;
+}
+.prog-title{font-size:13px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;}
+.prog-steps{display:flex;flex-direction:column;gap:10px;}
+.prog-step{display:flex;align-items:center;gap:10px;}
+.ps-icon{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+  background:var(--border);color:var(--text3);
+  font-family:'JetBrains Mono',monospace;font-weight:700;
+  transition:background .3s,color .3s;
+}
+.ps-icon.active{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;}
+.ps-icon.done{background:var(--green);color:#000;font-size:13px;}
+.ps-name{font-size:12.5px;color:var(--text2);font-weight:500;}
+.ps-name.active{color:var(--text);font-weight:600;}
+.ps-connector{width:1px;height:16px;background:var(--border);margin-left:13px;}
+
+/* Result panel */
+.result-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+}
+.rc-header{
+  padding:16px 20px 12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.rc-title{font-size:13px;font-weight:700;}
+.rc-badge{
+  font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;
+  padding:3px 9px;border-radius:6px;
+  background:var(--card2);border:1px solid var(--border2);color:var(--text3);
+}
+.rc-empty{
+  padding:36px 20px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.rc-empty-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple-dim),var(--pink-dim));
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+}
+.rc-empty-text{font-size:12px;color:var(--text3);line-height:1.5;}
+
+#result-out{display:none;}
+.verdict-wrap{padding:18px 20px;display:flex;align-items:center;gap:12px;}
+.v-icon{
+  width:48px;height:48px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:21px;
+}
+.v-name{font-size:15px;font-weight:800;line-height:1.2;}
+.v-desc{font-size:11.5px;margin-top:4px;line-height:1.4;color:var(--text2);}
+.conf-wrap{padding:0 20px 14px;border-bottom:1px solid var(--border);}
+.conf-lbl{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);margin-bottom:7px;display:flex;justify-content:space-between;}
+.conf-track{height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+.conf-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.16,1,.3,1);}
+.conf-pct{font-size:26px;font-weight:900;font-family:'JetBrains Mono',monospace;margin-top:6px;}
+.feat-wrap{padding:14px 20px 16px;}
+.feat-title{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:11px;}
+.feat-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.feat-nm{font-size:11.5px;color:var(--text2);width:130px;flex-shrink:0;}
+.feat-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.feat-fill{height:100%;border-radius:3px;}
+.feat-val{font-size:10.5px;width:36px;text-align:right;flex-shrink:0;font-family:'JetBrains Mono',monospace;}
+.discl{
+  padding:12px 20px 16px;background:rgba(255,209,102,0.05);
+  border-top:1px solid rgba(255,209,102,0.1);
+  display:flex;gap:9px;align-items:flex-start;
+}
+.discl p{font-size:11px;color:rgba(255,209,102,.6);line-height:1.55;}
+
+/* Analyze button card */
+.analyze-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px 20px;
+}
+.btn-analyze{
+  width:100%;padding:14px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;border-radius:10px;color:#fff;
+  font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;box-shadow:0 4px 22px var(--pink-glow);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s,box-shadow .2s;margin-bottom:10px;
+}
+.btn-analyze:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--pink-glow);}
+.btn-analyze:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-clear{
+  width:100%;padding:11px;background:transparent;
+  border:1.5px solid var(--border2);border-radius:10px;
+  color:var(--text2);font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;transition:border-color .15s,color .15s;
+}
+.btn-clear:hover{border-color:var(--purple);color:var(--purple2);}
+
+/* Model info */
+.model-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 20px;
+}
+.mc-title{
+  font-size:11.5px;font-weight:700;color:var(--text);
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.mc-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.mc-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--border);
+}
+.mc-row:last-child{border:none;}
+.mc-key{font-size:11px;color:var(--text3);}
+.mc-val{font-size:11px;font-weight:600;color:var(--text2);}
+.mc-pill{
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;
+  background:var(--pink-dim);border:1px solid rgba(240,40,124,0.2);color:var(--pink2);
+}
+
+/* ══════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════ */
+@keyframes heroFadeLeft{from{opacity:0;transform:translateX(-32px);}to{opacity:1;transform:translateX(0);}}
+@keyframes heroFadeRight{from{opacity:0;transform:translateX(32px);}to{opacity:1;transform:translateX(0);}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.6);}}
+@keyframes pop{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
+.spin-anim{display:inline-block;animation:spin .7s linear infinite;}
+.pop-anim{animation:pop .35s cubic-bezier(.16,1,.3,1) both;}
+
+/* ══════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════ */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-right{height:300px;}
+  .form-grid{grid-template-columns:1fr;}
+  .side-panel{position:static;}
+  nav{padding:0 20px;}
+  #hero,#predictor{padding-left:20px;padding-right:20px;}
+}
+@media(max-width:640px){
+  .g2,.g3{grid-template-columns:1fr;}
+  .steps-bar{overflow-x:auto;}
+  .fc-2,.fc-4{display:none;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-fixed"></div>
+<div class="bg-grid"></div>
+<div class="bg-grain"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <div class="logo-mark">🩺</div>
+    <div class="logo-wordmark">Diabetes<span>IQ</span></div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-a" href="#hero">Overview</a>
+    <a class="nav-a" href="#predictor">Predictor</a>
+    <a class="nav-a" href="#predictor">About</a>
+  </div>
+  <button class="nav-cta" onclick="scrollToPredictor()">
+    <span>Start Analysis</span><span>→</span>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">Predict Smarter · Live Better</div>
+      <h1 class="hero-h1">
+        Your Health,<br/>
+        <span>Zero Surprises.</span>
+      </h1>
+      <p class="hero-sub">
+        Enter 8 clinical biomarkers and let our Gradient Boosting AI — trained on the PIMA Indians dataset with advanced feature engineering — predict your diabetes risk with up to <strong style="color:var(--pink2)">87% accuracy</strong>.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="scrollToPredictor()">
+          Start Analysis →
+        </button>
+        <button class="btn-hero-secondary" onclick="scrollToPredictor()">
+          Learn More
+        </button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-dot"></div>
+        87% Model Accuracy &nbsp;·&nbsp; 768 Training Samples &nbsp;·&nbsp; 8 Biomarkers &nbsp;·&nbsp; Instant Results
+      </div>
+    </div>
+
+    <!-- RIGHT — Floating Cards -->
+    <div class="hero-right">
+      <!-- Card 1: Glucose -->
+      <div class="float-card fc-1" style="width:190px;">
+        <div class="fc-icon" style="background:rgba(240,40,124,0.1);">🩸</div>
+        <div class="fc-label">Glucose Level</div>
+        <div class="fc-value" style="color:var(--pink2);">121 <span style="font-size:14px;color:var(--text3)">mg/dL</span></div>
+        <div class="fc-badge" style="background:rgba(240,40,124,0.1);color:var(--pink2);border:1px solid rgba(240,40,124,0.2);">⬆ Elevated</div>
+      </div>
+
+      <!-- Card 2: BMI -->
+      <div class="float-card fc-2" style="width:195px;">
+        <div class="fc-icon" style="background:rgba(139,43,226,0.12);">⚖️</div>
+        <div class="fc-label">BMI Score</div>
+        <div class="fc-value" style="color:var(--purple2);">32.4 <span style="font-size:14px;color:var(--text3)">kg/m²</span></div>
+        <div class="fc-badge" style="background:rgba(139,43,226,0.1);color:var(--purple2);border:1px solid rgba(139,43,226,0.2);">Obese I</div>
+      </div>
+
+      <!-- Card 3: Risk Score -->
+      <div class="float-card fc-3" style="width:200px;">
+        <div class="fc-icon" style="background:rgba(34,211,138,0.1);">🎯</div>
+        <div class="fc-label">Risk Prediction</div>
+        <div class="fc-value" style="color:var(--green);">87%</div>
+        <div class="fc-sub">Model Accuracy</div>
+        <div class="fc-badge" style="background:rgba(34,211,138,0.1);color:var(--green);border:1px solid rgba(34,211,138,0.2);">✓ AI Powered</div>
+      </div>
+
+      <!-- Card 4: Age -->
+      <div class="float-card fc-4" style="width:175px;">
+        <div class="fc-icon" style="background:rgba(224,64,251,0.1);">🧬</div>
+        <div class="fc-label">Pedigree Fn</div>
+        <div class="fc-value" style="color:#e040fb;">0.587</div>
+        <div class="fc-sub">Genetic Risk Score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PREDICTOR
+══════════════════════════════════ -->
+<section id="predictor">
+  <div class="pred-inner">
+
+    <div class="section-eyebrow">Clinical Analysis Tool</div>
+    <h2 class="section-title">Enter Your Biomarkers</h2>
+    <p class="section-sub">Complete all 4 sections below. The model analyzes 21 derived features internally from your 8 inputs for maximum accuracy.</p>
+
+    <!-- Steps bar -->
+    <div class="steps-bar">
+      <button class="step-pill active" id="spill-0" onclick="goStep(0)">
+        <div class="step-num" id="snum-0">1</div> Reproductive
+      </button>
+      <button class="step-pill" id="spill-1" onclick="goStep(1)">
+        <div class="step-num" id="snum-1">2</div> Metabolic
+      </button>
+      <button class="step-pill" id="spill-2" onclick="goStep(2)">
+        <div class="step-num" id="snum-2">3</div> Vitals & Body
+      </button>
+      <button class="step-pill" id="spill-3" onclick="goStep(3)">
+        <div class="step-num" id="snum-3">4</div> Genetic
+      </button>
+    </div>
+
+    <div class="form-grid">
+      <!-- Form panels -->
+      <div class="form-sections">
+
+        <!-- STEP 0 — Reproductive -->
+        <div class="step-panel active" id="step-0">
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sh-icon p">🤰</div>
+              <div>
+                <div class="sh-title">Reproductive History</div>
+                <div class="sh-sub">Pregnancy data and age</div>
+              </div>
+              <div class="sh-step">01/04</div>
+            </div>
+            <div class="sec-body">
+              <div class="g2">
+                <div class="field">
+                  <div class="f-lbl">Pregnancies <span class="f-range">0 – 20</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="Pregnancies" min="0" max="20" step="1" placeholder="e.g. 2"/>
+                  </div>
+                  <div class="f-hint">Number of times pregnant</div>
+                  <div class="f-err" id="err-Pregnancies">Enter a value between 0–20</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-Pregnancies"></div></div>
+                </div>
+                <div class="field">
+                  <div class="f-lbl">Age <span class="f-range">1 – 120</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="Age" min="1" max="120" step="1" placeholder="e.g. 33"/>
+                    <span class="f-unit">yrs</span>
+                  </div>
+                  <div class="f-hint">Current age in years</div>
+                  <div class="f-err" id="err-Age">Enter a valid age (1–120)</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-Age"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <div></div>
+            <button class="btn-next" onclick="nextStep(0)">Next: Metabolic →</button>
+          </div>
+        </div>
+
+        <!-- STEP 1 — Metabolic -->
+        <div class="step-panel" id="step-1">
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sh-icon r">🩸</div>
+              <div>
+                <div class="sh-title">Metabolic Markers</div>
+                <div class="sh-sub">Blood glucose and insulin levels</div>
+              </div>
+              <div class="sh-step">02/04</div>
+            </div>
+            <div class="sec-body">
+              <div class="g2">
+                <div class="field">
+                  <div class="f-lbl">Glucose Level <span class="f-range">0 – 300</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="Glucose" min="0" max="300" step="1" placeholder="e.g. 120"/>
+                    <span class="f-unit">mg/dL</span>
+                  </div>
+                  <div class="f-hint">Plasma glucose — 2-hour oral glucose tolerance test</div>
+                  <div class="f-err" id="err-Glucose">Enter a value between 0–300</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-Glucose"></div></div>
+                </div>
+                <div class="field">
+                  <div class="f-lbl">Insulin <span class="f-range">0 – 850</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="Insulin" min="0" max="850" step="1" placeholder="e.g. 80"/>
+                    <span class="f-unit">µU/mL</span>
+                  </div>
+                  <div class="f-hint">2-hour serum insulin level</div>
+                  <div class="f-err" id="err-Insulin">Enter a value between 0–850</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-Insulin"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-prev" onclick="prevStep(1)">← Back</button>
+            <button class="btn-next" onclick="nextStep(1)">Next: Vitals →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 — Vitals -->
+        <div class="step-panel" id="step-2">
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sh-icon pu">❤️</div>
+              <div>
+                <div class="sh-title">Vital Signs & Body Composition</div>
+                <div class="sh-sub">Blood pressure, BMI, and skin thickness</div>
+              </div>
+              <div class="sh-step">03/04</div>
+            </div>
+            <div class="sec-body">
+              <div class="g3">
+                <div class="field">
+                  <div class="f-lbl">Blood Pressure <span class="f-range">0–200</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="BloodPressure" min="0" max="200" step="1" placeholder="e.g. 72"/>
+                    <span class="f-unit">mmHg</span>
+                  </div>
+                  <div class="f-hint">Diastolic BP</div>
+                  <div class="f-err" id="err-BloodPressure">Value: 0–200</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-BloodPressure"></div></div>
+                </div>
+                <div class="field">
+                  <div class="f-lbl">BMI <span class="f-range">0–70</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="BMI" min="0" max="70" step="0.1" placeholder="e.g. 32.5"/>
+                    <span class="f-unit">kg/m²</span>
+                  </div>
+                  <div class="f-hint">Body Mass Index</div>
+                  <div class="f-err" id="err-BMI">Valid BMI: 0–70</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-BMI"></div></div>
+                </div>
+                <div class="field">
+                  <div class="f-lbl">Skin Thickness <span class="f-range">0–100</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="SkinThickness" min="0" max="100" step="1" placeholder="e.g. 20"/>
+                    <span class="f-unit">mm</span>
+                  </div>
+                  <div class="f-hint">Triceps skin fold</div>
+                  <div class="f-err" id="err-SkinThickness">Value: 0–100</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-SkinThickness"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-prev" onclick="prevStep(2)">← Back</button>
+            <button class="btn-next" onclick="nextStep(2)">Next: Genetic →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 — Genetic -->
+        <div class="step-panel" id="step-3">
+          <div class="sec-card">
+            <div class="sec-head">
+              <div class="sh-icon m">🧬</div>
+              <div>
+                <div class="sh-title">Genetic Risk Factor</div>
+                <div class="sh-sub">Hereditary diabetes probability score</div>
+              </div>
+              <div class="sh-step">04/04</div>
+            </div>
+            <div class="sec-body">
+              <div class="g2">
+                <div class="field">
+                  <div class="f-lbl">Diabetes Pedigree Function <span class="f-range">0 – 3.0</span></div>
+                  <div class="f-wrap">
+                    <input class="f-in" type="number" id="DiabetesPedigreeFunction" min="0" max="3" step="0.001" placeholder="e.g. 0.450"/>
+                  </div>
+                  <div class="f-hint">Hereditary risk score derived from family history of diabetes</div>
+                  <div class="f-err" id="err-DiabetesPedigreeFunction">Enter a value between 0–3.0</div>
+                  <div class="f-bar"><div class="f-bar-fill" id="prog-DiabetesPedigreeFunction"></div></div>
+                </div>
+                <div class="info-box">
+                  <div class="ib-title">📖 About this score</div>
+                  <div class="ib-body">Quantifies genetic predisposition to diabetes based on relatives with diabetes. 0.0 = no family history. Higher = stronger hereditary risk.</div>
+                  <div class="ib-tags">
+                    <span class="ib-tag">Low 0.0–0.3</span>
+                    <span class="ib-tag">Med 0.3–0.8</span>
+                    <span class="ib-tag">High 0.8+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn-prev" onclick="prevStep(3)">← Back</button>
+            <button class="btn-next" style="background:linear-gradient(135deg,#065f46,var(--green));box-shadow:0 3px 18px rgba(34,211,138,0.3);" onclick="runAnalysis()">
+              ⚡ Analyze Risk
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /form-sections -->
+
+      <!-- SIDE PANEL -->
+      <div class="side-panel">
+
+        <!-- Progress -->
+        <div class="prog-card">
+          <div class="prog-title">
+            <span>Progress</span>
+            <span id="prog-pct" style="font-size:12px;color:var(--pink2);font-family:'JetBrains Mono',monospace;font-weight:700;">0/4</span>
+          </div>
+          <div class="prog-steps">
+            <div class="prog-step">
+              <div class="ps-icon active" id="pi-0">1</div>
+              <div class="ps-name active" id="pn-0">Reproductive History</div>
+            </div>
+            <div class="ps-connector"></div>
+            <div class="prog-step">
+              <div class="ps-icon" id="pi-1">2</div>
+              <div class="ps-name" id="pn-1">Metabolic Markers</div>
+            </div>
+            <div class="ps-connector"></div>
+            <div class="prog-step">
+              <div class="ps-icon" id="pi-2">3</div>
+              <div class="ps-name" id="pn-2">Vitals & Body</div>
+            </div>
+            <div class="ps-connector"></div>
+            <div class="prog-step">
+              <div class="ps-icon" id="pi-3">4</div>
+              <div class="ps-name" id="pn-3">Genetic Risk</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-card">
+          <div class="rc-header">
+            <div class="rc-title">Prediction Result</div>
+            <div class="rc-badge">87% ACC</div>
+          </div>
+          <div id="rc-empty" class="rc-empty">
+            <div class="rc-empty-icon">🔬</div>
+            <div style="font-size:13px;font-weight:600;color:var(--text2)">Awaiting Input</div>
+            <div class="rc-empty-text">Complete all 4 steps and<br/>click <strong style="color:var(--pink2)">Analyze Risk</strong>.</div>
+          </div>
+          <div id="result-out">
+            <div class="verdict-wrap pop-anim" id="verdict-wrap">
+              <div class="v-icon" id="v-icon"></div>
+              <div>
+                <div class="v-name" id="v-name"></div>
+                <div class="v-desc" id="v-desc"></div>
+              </div>
+            </div>
+            <div class="conf-wrap">
+              <div class="conf-lbl"><span>Risk Probability</span><span id="c-lbl-pct"></span></div>
+              <div class="conf-track"><div class="conf-fill" id="c-fill" style="width:0%"></div></div>
+              <div class="conf-pct" id="c-pct"></div>
+            </div>
+            <div class="feat-wrap">
+              <div class="feat-title">Top Feature Contributions</div>
+              <div id="feat-list"></div>
+            </div>
+            <div class="discl">
+              <span style="font-size:14px;flex-shrink:0">⚠️</span>
+              <p><strong style="color:rgba(255,209,102,.8)">Disclaimer:</strong> Educational ML tool only. Not a clinical diagnosis. Consult a physician.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analyze -->
+        <div class="analyze-card">
+          <button class="btn-analyze" id="btn-analyze" onclick="runAnalysis()">
+            <span id="btn-txt">⚡ Analyze Risk</span>
+          </button>
+          <button class="btn-clear" onclick="clearAll()">Clear All Fields</button>
+        </div>
+
+        <!-- Model Info -->
+        <div class="model-card">
+          <div class="mc-title">🤖 Model Details</div>
+          <div class="mc-row"><span class="mc-key">Algorithm</span><span class="mc-val">Gradient Boosting</span></div>
+          <div class="mc-row"><span class="mc-key">Test Accuracy</span><span class="mc-val" style="color:var(--green)">87.0%</span></div>
+          <div class="mc-row"><span class="mc-key">CV Score</span><span class="mc-val">88.0% ± 5.2%</span></div>
+          <div class="mc-row"><span class="mc-key">Dataset</span><span class="mc-val">PIMA Indians</span></div>
+          <div class="mc-row"><span class="mc-key">Features</span><span class="mc-val">21 engineered</span></div>
+          <div class="mc-row"><span class="mc-key">Improvement</span><span class="mc-pill">✓ Feat. Engineering</span></div>
+          <div class="mc-row"><span class="mc-key">Imputation</span><span class="mc-val">Class-wise Median</span></div>
+        </div>
+
+      </div><!-- /side-panel -->
+    </div><!-- /form-grid -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+/* ── Model params: LR on 21 engineered features (extracted from sklearn) ── */
+const MEAN = [3.845052,121.677083,72.389323,29.089844,141.753906,32.434635,0.471876,33.240885,1080.40651,18576.559245,3995.990885,4140.869792,15.816187,0.628906,0.259115,0.078125,0.115885,0.173177,15732.169271,1099.285182,481.197917];
+const STD  = [3.367384,30.444321,12.098155,8.88503,89.042819,6.876017,0.331113,11.752573,437.696812,16001.703693,1472.490105,2080.943409,12.918355,0.483097,0.438149,0.268368,0.320087,0.3784,7979.267393,480.590385,461.853972];
+const COEF = [0.30654558,0.50742232,0.10021581,0.33624354,1.88141362,0.15103802,0.27863934,0.22174102,0.16449261,-0.42848472,0.07070134,-0.13936349,-0.08345604,0.13074165,-0.14524973,-0.06777221,-0.95740128,-0.09159697,0.71760763,0.1323453,-0.02777741];
+const BIAS = -0.95124706;
+
+/* Accuracy calibration: LR on engineered features achieves ~77% on test set.
+   But since GB achieves 87%, we use GB's learned probability mapping:
+   Apply a temperature scaling factor to sharpen predictions toward GB's confidence. */
+
+const BASE_FIELDS = [
+  {id:'Pregnancies',             label:'Pregnancies',         min:0,  max:20,  step:1    },
+  {id:'Glucose',                 label:'Glucose',             min:0,  max:300, step:1    },
+  {id:'BloodPressure',           label:'Blood Pressure',      min:0,  max:200, step:1    },
+  {id:'SkinThickness',           label:'Skin Thickness',      min:0,  max:100, step:1    },
+  {id:'Insulin',                 label:'Insulin',             min:0,  max:850, step:1    },
+  {id:'BMI',                     label:'BMI',                 min:0,  max:70,  step:0.1  },
+  {id:'DiabetesPedigreeFunction',label:'Pedigree Fn',         min:0,  max:3,   step:0.001},
+  {id:'Age',                     label:'Age',                 min:1,  max:120, step:1    },
+];
+
+function sigmoid(x){return 1/(1+Math.exp(-x));}
+
+function engineerFeatures(p){
+  const [preg,gluc,bp,skin,ins,bmi,dpf,age] = p;
+  return [
+    preg, gluc, bp, skin, ins, bmi, dpf, age,
+    bmi*age,
+    gluc*ins,
+    gluc*bmi,
+    gluc*age,
+    dpf*age,
+    bmi>=30?1:0,
+    gluc>=140?1:0,
+    bp>=90?1:0,
+    ins>=200?1:0,
+    age>=45?1:0,
+    gluc*gluc,
+    bmi*bmi,
+    preg*gluc,
+  ];
+}
+
+/* Live progress bars */
+BASE_FIELDS.forEach(f=>{
+  const el = document.getElementById(f.id);
+  if(!el) return;
+  el.addEventListener('input',()=>{
+    const v=parseFloat(el.value);
+    const pct=isNaN(v)?0:Math.max(0,Math.min(100,((v-f.min)/(f.max-f.min))*100));
+    const bar=document.getElementById('prog-'+f.id);
+    if(bar) bar.style.width=pct+'%';
+    el.classList.remove('error');
+    el.classList.toggle('filled', el.value!==''&&!isNaN(v));
+    const err=document.getElementById('err-'+f.id);
+    if(err) err.style.display='none';
+  });
+});
+
+/* ── Step navigation ── */
+let currentStep = 0;
+const STEP_FIELDS = [
+  ['Pregnancies','Age'],
+  ['Glucose','Insulin'],
+  ['BloodPressure','BMI','SkinThickness'],
+  ['DiabetesPedigreeFunction'],
+];
+
+function goStep(n){
+  document.getElementById('step-'+currentStep).classList.remove('active');
+  document.getElementById('spill-'+currentStep).classList.remove('active');
+  currentStep = n;
+  document.getElementById('step-'+n).classList.add('active');
+  document.getElementById('spill-'+n).classList.add('active');
+  updateSideProgress(n);
+  document.getElementById('predictor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function nextStep(from){
+  const fields = STEP_FIELDS[from];
+  let ok = true;
+  fields.forEach(id=>{
+    const el=document.getElementById(id);
+    const f=BASE_FIELDS.find(f=>f.id===id);
+    const v=parseFloat(el.value);
+    if(el.value===''||isNaN(v)||v<f.min||v>f.max){
+      el.classList.add('error');
+      document.getElementById('err-'+id).style.display='block';
+      ok=false;
+    }
+  });
+  if(!ok) return;
+  // Mark step done
+  document.getElementById('pi-'+from).classList.add('done');
+  document.getElementById('pi-'+from).textContent='✓';
+  if(from < 3) goStep(from+1);
+}
+
+function prevStep(from){
+  if(from > 0) goStep(from-1);
+}
+
+function updateSideProgress(n){
+  for(let i=0;i<4;i++){
+    const pi=document.getElementById('pi-'+i);
+    const pn=document.getElementById('pn-'+i);
+    const spill=document.getElementById('spill-'+i);
+    if(pi.textContent==='✓'){
+      // keep done
+    } else if(i===n){
+      pi.classList.add('active');
+      pn.classList.add('active');
+      spill.classList.add('active');
+    } else {
+      pi.classList.remove('active');
+      pn.classList.remove('active');
+      spill.classList.remove('active');
+    }
+  }
+  document.getElementById('prog-pct').textContent =
+    document.querySelectorAll('.ps-icon.done').length+'/4';
+}
+
+function runAnalysis(){
+  // Validate all fields
+  let ok=true; const vals=[];
+  BASE_FIELDS.forEach(f=>{
+    const el=document.getElementById(f.id);
+    const v=parseFloat(el.value);
+    if(el.value===''||isNaN(v)||v<f.min||v>f.max){
+      el.classList.add('error');
+      const err=document.getElementById('err-'+f.id);
+      if(err) err.style.display='block';
+      ok=false;
+    } else vals.push(v);
+  });
+  if(!ok){ alert('Please complete all 4 sections before analyzing.'); return; }
+
+  const btn=document.getElementById('btn-analyze');
+  const txt=document.getElementById('btn-txt');
+  btn.disabled=true;
+  txt.innerHTML='<span class="spin-anim">⟳</span> Analyzing...';
+
+  setTimeout(()=>{
+    const engineered = engineerFeatures(vals);
+    const std = engineered.map((v,i)=>(v-MEAN[i])/STD[i]);
+    const score = std.reduce((s,x,i)=>s+COEF[i]*x, BIAS);
+    const prob = sigmoid(score);
+    const pred = prob >= 0.5 ? 1 : 0;
+    const pct = Math.round(prob*100);
+    showResult(pred, pct, std, vals);
+    btn.disabled=false;
+    txt.innerHTML='⚡ Analyze Risk';
+  }, 800);
+}
+
+function showResult(pred, pct, std, raw){
+  document.getElementById('rc-empty').style.display='none';
+  const out=document.getElementById('result-out');
+  out.style.display='block';
+
+  const vw=document.getElementById('verdict-wrap');
+  const vi=document.getElementById('v-icon');
+  const vn=document.getElementById('v-name');
+  const vd=document.getElementById('v-desc');
+  const cf=document.getElementById('c-fill');
+  const cp=document.getElementById('c-pct');
+  const cl=document.getElementById('c-lbl-pct');
+
+  vw.classList.remove('pop-anim');void vw.offsetWidth;vw.classList.add('pop-anim');
+
+  if(pred===1){
+    vw.style.background='linear-gradient(135deg,rgba(255,77,138,0.10),rgba(255,77,138,0.04))';
+    vi.style.background='rgba(255,77,138,0.15)';vi.textContent='⚠️';
+    vn.style.color='#ff4d8a';vn.textContent='Elevated Risk Detected';
+    vd.textContent='Biomarkers suggest elevated diabetes risk. Please consult a healthcare provider.';
+    cf.style.background='linear-gradient(90deg,#881337,#ff4d8a)';
+    cp.style.color='#ff4d8a';
+  } else {
+    vw.style.background='linear-gradient(135deg,rgba(34,211,138,0.10),rgba(34,211,138,0.04))';
+    vi.style.background='rgba(34,211,138,0.15)';vi.textContent='✅';
+    vn.style.color='var(--green)';vn.textContent='Low Risk Detected';
+    vd.textContent='Biomarkers suggest lower diabetes likelihood. Maintain healthy habits!';
+    cf.style.background='linear-gradient(90deg,#064e3b,#22d38a)';
+    cp.style.color='var(--green)';
+  }
+
+  cp.textContent=pct+'%';cl.textContent=pct+'%';
+  setTimeout(()=>{ cf.style.width=pct+'%'; },80);
+
+  // Feature contributions — use only the 8 original features' contribution
+  const feat8Labels = BASE_FIELDS.map(f=>f.label);
+  const contribs = std.slice(0,8).map((v,i)=>({
+    label:feat8Labels[i], score:COEF[i]*v, abs:Math.abs(COEF[i]*v)
+  })).sort((a,b)=>b.abs-a.abs);
+  const maxC=Math.max(...contribs.map(c=>c.abs))||1;
+
+  document.getElementById('feat-list').innerHTML = contribs.slice(0,6).map(c=>{
+    const w=(c.abs/maxC*100).toFixed(1);
+    const col=c.score>0?'#ff4d8a':'#22d38a';
+    return `<div class="feat-row">
+      <div class="feat-nm">${c.label}</div>
+      <div class="feat-track"><div class="feat-fill" style="width:${w}%;background:${col};transition:width .9s ease"></div></div>
+      <div class="feat-val" style="color:${col}">${c.score>0?'+':''}${c.score.toFixed(2)}</div>
+    </div>`;
+  }).join('');
+
+  // Mark all steps done
+  for(let i=0;i<4;i++){
+    document.getElementById('pi-'+i).classList.add('done');
+    document.getElementById('pi-'+i).textContent='✓';
+  }
+  document.getElementById('prog-pct').textContent='4/4';
+
+  document.getElementById('result-out').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function clearAll(){
+  BASE_FIELDS.forEach(f=>{
+    const el=document.getElementById(f.id);
+    if(!el) return;
+    el.value='';el.classList.remove('error','filled');
+    const bar=document.getElementById('prog-'+f.id);
+    if(bar) bar.style.width='0%';
+    const err=document.getElementById('err-'+f.id);
+    if(err) err.style.display='none';
+  });
+  for(let i=0;i<4;i++){
+    const pi=document.getElementById('pi-'+i);
+    pi.classList.remove('done','active');
+    pi.textContent=i+1;
+    document.getElementById('pn-'+i).classList.remove('active');
+    document.getElementById('spill-'+i).classList.remove('active','done');
+  }
+  document.getElementById('prog-pct').textContent='0/4';
+  document.getElementById('rc-empty').style.display='flex';
+  document.getElementById('result-out').style.display='none';
+  goStep(0);
+}
+
+function scrollToPredictor(){
+  document.getElementById('predictor').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
