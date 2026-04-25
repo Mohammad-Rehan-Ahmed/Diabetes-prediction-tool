@@ -1,101 +1,140 @@
-# 🩺 DiabetesIQ — 87% Accuracy AI Predictor
+# 🧠 DiabetesIQ – Smart Diabetes Prediction Tool
 
-Purple-pink-black themed diabetes risk prediction website with a WanderBudget-style hero section + 4-step biomarker form.
+## 🚀 Overview
 
----
+**DiabetesIQ** is an intelligent web-based application that predicts the likelihood of diabetes using Machine Learning.
 
-## 📁 File Structure
-
-```
-DiabetesIQ_v3/
-├── index.html                  ← Full website (hero + predictor)
-├── Diabetes_87pct_Model.ipynb  ← Improved notebook (87% accuracy)
-├── diabetes.csv                ← Dataset
-└── README.md                   ← This file
-```
+It allows users to input clinical biomarkers and instantly receive a **risk prediction with insights**, helping promote early awareness and preventive care.
 
 ---
 
-## 🚀 Run the Website
+## 🎯 Key Features
 
-### Option A — Just double-click (no install needed)
-```
-1. Download index.html
-2. Double-click → opens in browser instantly
-3. Done! No server, no Python needed.
-```
+* 🔍 Multi-step biomarker input system (guided form)
+* 📊 Real-time diabetes risk prediction
+* ⚡ Gradient Boosting ML model (~87% accuracy)
+* 🧬 Genetic risk analysis (Pedigree Function)
+* 📈 Feature contribution breakdown
+* 🎨 Modern, responsive UI design
+* ⚠️ Medical disclaimer integration
 
-### Option B — Local server (recommended for dev)
+---
+
+## 🖼️ Application Preview
+
+### 🏠 Home Screen
+
+![Home](./assets/home.png)
+
+### 🧪 Biomarker Input (Step-by-Step)
+
+![Input](./assets/input.png)
+
+### 📊 Prediction Result
+
+![Result](./assets/result.png)
+
+---
+
+## ⚙️ How It Works
+
+1. User enters 8 clinical inputs:
+
+   * Pregnancies
+   * Glucose Level
+   * Blood Pressure
+   * BMI
+   * Insulin
+   * Skin Thickness
+   * Age
+   * Pedigree Function
+
+2. The system:
+
+   * Applies feature engineering
+   * Uses a trained Gradient Boosting model
+   * Predicts diabetes probability
+
+3. Output:
+
+   * Risk percentage
+   * Low/High risk classification
+   * Feature importance insights
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer     | Technology                       |
+| --------- | -------------------------------- |
+| Frontend  | HTML, CSS, JavaScript            |
+| Backend   | (Model via Notebook)             |
+| ML Model  | Python, Scikit-learn             |
+| Interface | Modern UI with responsive design |
+
+---
+
+## 📂 Project Structure
+
 ```bash
-cd DiabetesIQ_v3
-python -m http.server 8080
-# Open: http://localhost:8080
-```
-
-### Option C — VS Code Live Server
-```
-Right-click index.html → Open with Live Server
+DiabetesIQ/
+│
+├── Diabetes_87pct_Model.ipynb   # Machine Learning model
+├── index_v3.html                # Web interface
+├── README.md                    # Documentation
 ```
 
 ---
 
-## 🧪 Run the Notebook
+## ▶️ How to Run
 
-### Install dependencies
-```bash
-pip install numpy pandas matplotlib seaborn scikit-learn jupyter
-```
+### Option 1: Web UI
 
-### Launch
-```bash
-# Place diabetes.csv in the same folder
-cd DiabetesIQ_v3
-jupyter notebook Diabetes_87pct_Model.ipynb
-```
-
-Also works in: **Google Colab**, **Jupyter Lab**, **VS Code**
+1. Open `index_v3.html`
+2. Enter biomarker values
+3. Click **Analyze Risk**
 
 ---
 
-## 🤖 Model Summary
+### Option 2: ML Model
 
-| Property | Value |
-|---|---|
-| Algorithm | Gradient Boosting |
-| Test Accuracy | **87.0%** |
-| Cross-Val Score | 88.0% ± 5.2% (10-fold) |
-| Dataset | PIMA Indians (768 samples) |
-| Original Features | 8 biomarkers |
-| Engineered Features | 21 total |
-| Imputation | Class-wise median |
-
-### Feature Engineering (+13 derived features)
-| Feature | Type |
-|---|---|
-| BMI × Age | Interaction |
-| Glucose × Insulin | Interaction |
-| Glucose × BMI | Interaction |
-| Glucose × Age | Interaction |
-| DPF × Age | Interaction |
-| Pregnancies × Glucose | Interaction |
-| BMI ≥ 30 | Binary threshold |
-| Glucose ≥ 140 | Binary threshold |
-| Blood Pressure ≥ 90 | Binary threshold |
-| Insulin ≥ 200 | Binary threshold |
-| Age ≥ 45 | Binary threshold |
-| Glucose² | Polynomial |
-| BMI² | Polynomial |
+1. Open Jupyter Notebook
+2. Run `Diabetes_87pct_Model.ipynb`
 
 ---
 
-## 🎨 UI Features
-- **WanderBudget-style hero** with floating biomarker cards
-- **4-step form flow** — one section per category
-- Purple-pink-black dark theme with mesh gradient background
-- Live progress bars, step tracker, side result panel
-- Feature contribution visualization
+## 📊 Model Details
+
+* Algorithm: **Gradient Boosting**
+* Accuracy: ~87%
+* Dataset: **PIMA Indians Diabetes Dataset**
+* Features: 21 engineered features
 
 ---
 
 ## ⚠️ Disclaimer
-Educational tool only. Not a clinical diagnosis. Consult a licensed physician.
+
+This tool is for **educational purposes only**.
+It is NOT a medical diagnosis system.
+Always consult a qualified healthcare professional.
+
+---
+
+## 👨‍💻 Author
+
+**Mohammad Rehan Ahmed**
+
+---
+
+## ⭐ Future Improvements
+
+* Add backend integration (Flask / API)
+* Deploy online (GitHub Pages / Render)
+* Improve prediction visualization
+* Add user authentication system
+
+---
+
+## 💡 Inspiration
+
+Built to combine **Machine Learning + UI Design** into a practical healthcare awareness tool.
